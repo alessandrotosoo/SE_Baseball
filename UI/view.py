@@ -1,6 +1,7 @@
 import flet as ft
 from UI.alert import AlertManager
 
+
 class View:
     def __init__(self, page: ft.Page):
         # Page
@@ -8,6 +9,7 @@ class View:
         self.page.title = "SE_Baseball"
         self.page.horizontal_alignment = "center"
         self.page.theme_mode = ft.ThemeMode.DARK
+        self.dd_anno = None
 
         # Alert
         self.alert = AlertManager(page)
@@ -32,8 +34,8 @@ class View:
         # TODO
 
         # Riga 1
-        self.dd_anno = ft.Dropdown(label="Anno", width=200, alignment=ft.alignment.top_left)
-
+        self.dd_anno = ft.Dropdown(label="Anno", width=200, alignment=ft.alignment.top_left, on_select=self.controller.read_dropdown_annate)
+        #self.controller.riempi_dropdown_annate()
         row1 = ft.Row([ft.Container(self.txt_titolo, width=500),
                                ft.Container(None, width=0),
                                ft.Container(self.dd_anno, width=250)],
@@ -43,15 +45,15 @@ class View:
         self.txt_out_squadre = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
         cont = ft.Container(self.txt_out_squadre, width=300, height=200, alignment=ft.alignment.top_left,
                             bgcolor=ft.Colors.SURFACE)
-        self.pulsante_crea_grafo = ft.ElevatedButton(text="Crea Grafo", on_click=self.controller.handle_crea_grafo)
+        self.pulsante_crea_grafo = ft.Button(text="Crea Grafo", on_click=self.controller.handle_crea_grafo)
         row2 = ft.Row([cont, self.pulsante_crea_grafo],
                       alignment=ft.MainAxisAlignment.CENTER,
                       vertical_alignment=ft.CrossAxisAlignment.END)
 
         # Riga 3
         self.dd_squadra = ft.Dropdown(label="Squadra", width=200)
-        self.pulsante_dettagli = ft.ElevatedButton(text="Dettagli", on_click=self.controller.handle_dettagli)
-        self.pulsante_percorso = ft.ElevatedButton(text="Percorso", on_click=self.controller.handle_percorso)
+        self.pulsante_dettagli = ft.Button(text="Dettagli", on_click=self.controller.handle_dettagli)
+        self.pulsante_percorso = ft.Button(text="Percorso", on_click=self.controller.handle_percorso)
         row3 = ft.Row([ft.Container(self.dd_squadra, width=250),
                                ft.Container(self.pulsante_dettagli, width=250),
                                ft.Container(self.pulsante_percorso, width=250)],
@@ -80,6 +82,10 @@ class View:
         )
 
         self.page.scroll = "adaptive"
+        self.controller.riempi_dropdown_annate()
+        self.controller.read_dropdown_annate('e')
+        self.controller.riempi_listview_squadre()
+
         self.page.update()
 
     def cambia_tema(self, e):
