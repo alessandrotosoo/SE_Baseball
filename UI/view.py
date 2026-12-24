@@ -34,8 +34,10 @@ class View:
         # TODO
 
         # Riga 1
-        self.dd_anno = ft.Dropdown(label="Anno", width=200, alignment=ft.alignment.top_left, on_select=self.controller.read_dropdown_annate)
-        #self.controller.riempi_dropdown_annate()
+        self.dd_anno = ft.Dropdown(label="Anno",
+                                   width=200,
+                                   alignment=ft.alignment.top_left,
+                                   on_change=self.controller.read_anno_scelto)
         row1 = ft.Row([ft.Container(self.txt_titolo, width=500),
                                ft.Container(None, width=0),
                                ft.Container(self.dd_anno, width=250)],
@@ -82,11 +84,10 @@ class View:
         )
 
         self.page.scroll = "adaptive"
-        self.controller.riempi_dropdown_annate()
-        self.controller.read_dropdown_annate('e')
-        self.controller.riempi_listview_squadre()
 
         self.page.update()
+        self.controller.riempi_dropdown_anno()
+        self.controller.riempi_dropdown_dettagli()
 
     def cambia_tema(self, e):
         """ Cambia tema scuro/chiaro """

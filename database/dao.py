@@ -29,11 +29,10 @@ class DAO:
         cursor.execute(query)
 
         for row in cursor:
-            result.append(row)
+            result.append(int(row[0]))
 
         cursor.close()
         conn.close()
-
         return result
 
     def get_squadre(self):
@@ -42,16 +41,17 @@ class DAO:
         result = []
 
         cursor = conn.cursor()
-        query = """ SELECT * FROM team"""
+        query = """ select t.id, t.year, t.team_code , t.name, sum(s.salary ) as salario_team
+                    from team t, salary s
+                    where s.team_id = t.id
+                    group by t.id"""
 
         cursor.execute(query)
 
         for row in cursor:
-            result.append(Squadre(row[0], row[1], row[2], row[19]))
+            result.append(Squadre(*row))
 
         cursor.close()
         conn.close()
-
         return result
-
 

@@ -5,6 +5,7 @@ class Squadre:
     year: int
     team_code: str
     name:str
+    salary: int
 
     def __str__(self):
         return f"{self.id} {self.year} {self.team_code} {self.name}"
